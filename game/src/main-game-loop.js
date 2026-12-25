@@ -4,6 +4,7 @@
 import { VIEW_W, VIEW_H, STORM_SECONDS, clamp, dist, projectWorldToScreen } from './config-world-constants.js';
 import { drawDistrictGrounds } from './world-map-districts.js';
 import { drawRoadsAndBridges, isOnRoad } from './world-roads-and-route.js';
+import { drawStreetLifeProps } from './world-street-life-props.js';
 import { drawTerrainAndWater, isWaterAt } from './world-terrain-and-water.js';
 import { generateCityBuildings, drawOneBuilding } from './world-buildings.js';
 import { LANDMARKS, drawLandmarkWithBeam } from './world-landmarks.js';
@@ -317,6 +318,7 @@ function renderWorld() {
   drawDistrictGrounds(G, ctx, project);
   drawTerrainAndWater(G, ctx, project);
   drawRoadsAndBridges(G, ctx, project);
+  drawStreetLifeProps(G, ctx, project);
   drawDiscoveryMarkers(G, ctx, project);
 
   // Painter's algorithm: everything standing sorts by its ground line.

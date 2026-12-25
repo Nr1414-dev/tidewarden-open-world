@@ -6,7 +6,7 @@ import { DISTRICTS } from './world-map-districts.js';
 import { ROADS, CANAL, SEA_Y, BRIDGES } from './world-roads-and-route.js';
 import { LANDMARKS } from './world-landmarks.js';
 
-export const MINIMAP = { x: 1012, y: 16, w: 252, h: 196 };
+export const MINIMAP = { x: 1052, y: 14, w: 214, h: 164 };
 
 export function drawMinimapWithRoute(G, ctx) {
   const { x, y, w, h } = MINIMAP;

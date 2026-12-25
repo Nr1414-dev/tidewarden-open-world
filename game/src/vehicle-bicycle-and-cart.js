@@ -10,7 +10,7 @@ export function drawCourierBicycle(G, ctx, project) {
   const riding = G.player.mode === 'bike';
   const bx = riding ? G.player.x : bike.x;
   const by = riding ? G.player.y : bike.y;
-  const z = G.cam.zoom;
+  const z = G.cam.zoom * 1.18;
   const [x, y] = project(G, bx, by);
   if (x < -120 || x > 1400 || y < -160 || y > 840) return;
   const f = riding ? G.player.facing : 1;

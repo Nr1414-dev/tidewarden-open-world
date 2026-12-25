@@ -14,7 +14,7 @@ export function applyScreenshotScene(G, shot) {
     G.player.x = 620; G.player.y = 1078; G.player.mode = 'foot'; G.player.facing = 1;
     G.bike.x = 706; G.bike.y = 1088;
     G.boat.x = 1140; G.boat.y = 1210;
-    G.cam.x = 690; G.cam.y = 1030; G.cam.zoom = 0.96; G.cam.targetZoom = 0.96;
+    G.cam.x = 705; G.cam.y = 1036; G.cam.zoom = 1.12; G.cam.targetZoom = 1.12;
     G.waypoint = null;
   } else if (shot === 'map') {
     // The fullscreen atlas mid-run: districts, landmarks, route, legend.
@@ -38,7 +38,7 @@ export function applyScreenshotScene(G, shot) {
     G.player.vx = 60; G.player.vy = -40;
     G.boat.x = 1140; G.boat.y = 880;
     G.bike.x = 1010; G.bike.y = 1080;
-    G.cam.x = 1130; G.cam.y = 850; G.cam.zoom = 0.92; G.cam.targetZoom = 0.92;
+    G.cam.x = 1130; G.cam.y = 850; G.cam.zoom = 1.04; G.cam.targetZoom = 1.04;
     G.waypoint = null;
   } else if (shot === 'night') {
     // Storm rain at night in Tidegate Docks: bicycle headlamp, lit windows,
@@ -50,7 +50,7 @@ export function applyScreenshotScene(G, shot) {
     G.player.vx = 180; G.player.vy = 0; G.player.stride = 2.2;
     G.bike.x = 1720; G.bike.y = 1272;
     G.boat.x = 1140; G.boat.y = 1330;
-    G.cam.x = 1900; G.cam.y = 1240; G.cam.zoom = 0.8; G.cam.targetZoom = 0.8;
+    G.cam.x = 1880; G.cam.y = 1246; G.cam.zoom = 0.94; G.cam.targetZoom = 0.94;
     G.waypoint = null;
   }
   return G;

@@ -47,7 +47,7 @@ export function updateTownsfolkRoutines(G, dt) {
 }
 
 export function drawTownsfolkPerson(G, ctx, project, npc) {
-  const z = G.cam.zoom;
+  const z = G.cam.zoom * 1.18;
   const [x, y] = project(G, npc.x, npc.y);
   if (x < -70 || x > 1350 || y < -140 || y > 800) return;
   const bob = npc.moving ? Math.abs(Math.sin(npc.stride)) * 4 * z : Math.sin(G.time * 1.8 + npc.seed * 9) * 1.4 * z;

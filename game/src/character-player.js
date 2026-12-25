@@ -11,7 +11,7 @@ export function createCourierPlayer() {
 export function drawCourierCharacter(G, ctx, project) {
   const p = G.player;
   if (p.mode !== 'foot') return; // drawn seated by the vehicle modules
-  const z = G.cam.zoom;
+  const z = G.cam.zoom * 1.22; // hero scale: Wren reads at contact-sheet size
   const [x, y] = project(G, p.x, p.y);
   const moving = Math.hypot(p.vx, p.vy) > 12;
   const bob = moving ? Math.abs(Math.sin(p.stride)) * 5 * z : Math.sin(G.time * 2) * 1.6 * z;

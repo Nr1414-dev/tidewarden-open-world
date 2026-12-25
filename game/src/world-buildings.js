@@ -58,15 +58,21 @@ export function drawOneBuilding(G, ctx, project, b) {
   const hgt = b.height * z;
   if (x1 < -40 || x0 > 1320 || yBase < -160 || yBack - hgt > 760) return;
 
-  // Ground shadow anchors the block to its street.
-  ctx.fillStyle = 'rgba(20,35,30,0.28)';
+  // Long ground shadow anchors the block to its street and sells height.
+  ctx.fillStyle = 'rgba(20,35,30,0.34)';
   ctx.beginPath();
-  ctx.ellipse((x0 + x1) / 2 + 10 * z, yBase + 4 * z, w * 0.58, depth * 0.34, 0, 0, Math.PI * 2);
+  ctx.ellipse((x0 + x1) / 2 + 26 * z, yBase + 8 * z, w * 0.66, depth * 0.40, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // Front wall.
-  ctx.fillStyle = b.wall;
+  // Front wall with a sunlit gradient, darker at the street.
+  const wallGrad = ctx.createLinearGradient(0, yBase - hgt, 0, yBase);
+  wallGrad.addColorStop(0, b.wall);
+  wallGrad.addColorStop(1, shade(b.wall, 0.82));
+  ctx.fillStyle = wallGrad;
   ctx.fillRect(x0, yBase - hgt, w, hgt);
+  ctx.strokeStyle = 'rgba(60,40,25,0.35)';
+  ctx.lineWidth = Math.max(1, 1.6 * z);
+  ctx.strokeRect(x0, yBase - hgt, w, hgt);
   ctx.fillStyle = 'rgba(90,60,30,0.16)';
   ctx.fillRect(x0, yBase - hgt, w * 0.14, hgt);
   // Side wall (right) for oblique depth.

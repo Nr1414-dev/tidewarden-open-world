@@ -10,7 +10,7 @@ export function drawHarborBoat(G, ctx, project) {
   const sailing = G.player.mode === 'boat';
   const bx = sailing ? G.player.x : boat.x;
   const by = sailing ? G.player.y : boat.y;
-  const z = G.cam.zoom;
+  const z = G.cam.zoom * 1.18;
   const [x, y] = project(G, bx, by);
   if (x < -160 || x > 1440 || y < -200 || y > 880) return;
   const bob = Math.sin(G.time * 2.1) * 3 * z;
