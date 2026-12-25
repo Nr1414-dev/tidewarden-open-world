@@ -10,10 +10,10 @@ export function createCourierPlayer() {
 
 export function drawCourierCharacter(G, ctx, project) {
   const p = G.player;
-  if (p.mode !== 'foot') return; // drawn seated by the vehicle modules
+  if (p.mode !== 'foot' && p.mode !== 'tram') return; // bike/boat draw her seated
   const z = G.cam.zoom * 1.22; // hero scale: Wren reads at contact-sheet size
   const [x, y] = project(G, p.x, p.y);
-  const moving = Math.hypot(p.vx, p.vy) > 12;
+  const moving = p.mode === 'foot' && Math.hypot(p.vx, p.vy) > 12;
   const bob = moving ? Math.abs(Math.sin(p.stride)) * 5 * z : Math.sin(G.time * 2) * 1.6 * z;
   const swing = moving ? Math.sin(p.stride) * 15 * z : 0;
   const f = p.facing;

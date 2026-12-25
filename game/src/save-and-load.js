@@ -11,6 +11,9 @@ export function saveGameProgress(G) {
       keys: G.keys,
       lit: [...G.lit],
       found: [...G.discovery.found],
+      errandsDone: [...G.errands.done],
+      errandActive: G.errands.activeId,
+      errandCarrying: G.errands.carrying,
       stormLeft: G.stormLeft,
       x: G.player.x, y: G.player.y,
     }));
@@ -27,6 +30,9 @@ export function loadGameProgress(G) {
     G.keys = s.keys || 0;
     G.lit = new Set(s.lit || []);
     G.discovery.found = new Set(s.found || []);
+    G.errands.done = new Set(s.errandsDone || []);
+    G.errands.activeId = s.errandActive || null;
+    G.errands.carrying = !!s.errandCarrying;
     if (s.stormLeft > 30) G.stormLeft = s.stormLeft;
     if (s.x) { G.player.x = s.x; G.player.y = s.y; }
     return true;

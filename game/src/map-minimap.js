@@ -5,6 +5,7 @@ import { WORLD_W, WORLD_H, drawHudPanel, drawHudText } from './config-world-cons
 import { DISTRICTS } from './world-map-districts.js';
 import { ROADS, CANAL, SEA_Y, BRIDGES } from './world-roads-and-route.js';
 import { LANDMARKS } from './world-landmarks.js';
+import { errandTargetPoint } from './quest-side-errands.js';
 
 export const MINIMAP = { x: 1052, y: 14, w: 214, h: 164 };
 
@@ -66,6 +67,15 @@ export function drawMinimapWithRoute(G, ctx) {
   ctx.textAlign = 'center';
   if (G.player.mode !== 'bike') ctx.fillText('🚲', sx(G.bike.x), sy(G.bike.y));
   if (G.player.mode !== 'boat') ctx.fillText('⛵', sx(G.boat.x), sy(G.boat.y));
+  ctx.fillText('🚋', sx(G.tram.x), sy(G.tram.y));
+  const errandTarget = errandTargetPoint(G);
+  if (errandTarget) {
+    ctx.fillStyle = '#2ee6c8';
+    ctx.beginPath(); ctx.arc(sx(errandTarget.x), sy(errandTarget.y), 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#063c34';
+    ctx.font = '900 9px Verdana, sans-serif';
+    ctx.fillText('?', sx(errandTarget.x), sy(errandTarget.y) + 0.5);
+  }
   // Wren, pulsing.
   const pulse = 5 + Math.sin(G.time * 5) * 1.6;
   ctx.fillStyle = '#ff5c7a';

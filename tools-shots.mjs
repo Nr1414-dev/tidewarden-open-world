@@ -167,6 +167,38 @@ async function main() {
   await holdKey('d', 'KeyD', 68, 1400);
   check('Lantern Bridge crosses canal', await evaluate('window.__tidewarden.player.x > 1210'));
 
+  // Side errand: Mara asks, Wren fetches the net float, Mara pays.
+  check('14 named townsfolk', await evaluate('window.__tidewarden.npcs.length === 14'));
+  await evaluate(`(() => { const G = window.__tidewarden; const m = G.npcs.find(n=>n.id==='mara');
+    G.player.mode = 'foot'; G.player.x = m.x + 40; G.player.y = m.y; })()`);
+  await sleep(200);
+  await key('e', 'KeyE', 69);
+  check('errand starts at Mara', await evaluate(
+    `window.__tidewarden.errands.activeId === 'net-float'`));
+  await evaluate(`(() => { const G = window.__tidewarden;
+    G.player.x = 540; G.player.y = 1272; })()`);
+  await sleep(350);
+  check('errand item picked up', await evaluate(
+    `window.__tidewarden.errands.carrying === true`));
+  await evaluate(`(() => { const G = window.__tidewarden; const m = G.npcs.find(n=>n.id==='mara');
+    G.player.x = m.x + 40; G.player.y = m.y; })()`);
+  await sleep(200);
+  await key('e', 'KeyE', 69);
+  check('errand returned + paid', await evaluate(
+    `window.__tidewarden.errands.done.has('net-float') && window.__tidewarden.errands.activeId === null`));
+  // Tide tram: board on Harbor Road, ride east, hop off.
+  await evaluate(`(() => { const G = window.__tidewarden;
+    G.tram.x = 600; G.tram.dir = 1; G.tram.pauseT = 0;
+    G.player.mode = 'foot'; G.player.x = 600; G.player.y = 1154; })()`);
+  await sleep(150);
+  await key('e', 'KeyE', 69);
+  check('board tide tram', await evaluate(`window.__tidewarden.player.mode === 'tram'`));
+  const tx0 = await evaluate('window.__tidewarden.player.x');
+  await sleep(900);
+  check('tram carries Wren east', await evaluate('window.__tidewarden.player.x') > tx0 + 120);
+  await key('e', 'KeyE', 69);
+  check('hop off tide tram', await evaluate(`window.__tidewarden.player.mode === 'foot'`));
+
   collect();
   const external = requests.filter((u) => !u.startsWith(BASE) && !u.startsWith('data:'));
   check('zero external network requests', external.length === 0);

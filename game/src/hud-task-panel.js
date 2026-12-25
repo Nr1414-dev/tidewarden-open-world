@@ -1,9 +1,11 @@
-// The task panel: current delivery, distance, storm countdown, clock, tide
-// and weather — compact cards at the frame edges so the open world, not
-// the interface, fills the screen.
+// The task panel: current delivery, side errand, warden rank, distance,
+// storm countdown, clock, tide and weather — compact cards at the frame
+// edges so the open world, not the interface, fills the screen.
 
 import { drawHudPanel, drawHudText, dist, clamp } from './config-world-constants.js';
 import { currentDeliveryQuest, DELIVERY_QUESTS } from './quest-delivery-tasks.js';
+import { activeErrand } from './quest-side-errands.js';
+import { wardenRank } from './progression-ranks-and-endings.js';
 import { clockLabel, phaseName } from './day-night-cycle.js';
 import { tideLabel } from './tide-cycle.js';
 import { districtAtPoint } from './world-map-districts.js';
@@ -16,8 +18,8 @@ export function formatStormClock(seconds) {
 export function drawTaskPanelHud(G, ctx) {
   const q = currentDeliveryQuest(G);
   drawHudPanel(ctx, 14, 14, 452, 104);
-  drawHudText(ctx, '📦 TIDEWARDEN — 5 Districts · 12 Landmarks · 9 Deliveries',
-    28, 34, 15.5, '#ffe9a8', 'left', 900);
+  drawHudText(ctx, '📦 TIDEWARDEN — 17 Quests · 14 NPCs · 4 Endings',
+    28, 34, 16.5, '#ffe9a8', 'left', 900);
   if (q) {
     const target = G.questTarget;
     const d = target ? Math.round(dist(G.player.x, G.player.y, target.x, target.y) / 4) : 0;
@@ -37,7 +39,15 @@ export function drawTaskPanelHud(G, ctx) {
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(String(i + 1), 38 + i * 23, 104.5);
   }
-  drawHudText(ctx, `★ landmarks ${G.lit.size}/12`, 262, 104, 15, '#ffe9a8');
+  drawHudText(ctx, `★ ${G.lit.size}/12 · ✦ errands ${G.errands.done.size}/8`, 252, 104, 15, '#ffe9a8');
+  const errand = activeErrand(G);
+  if (errand) {
+    drawHudPanel(ctx, 14, 126, 452, 34, 'rgba(6,60,52,0.88)');
+    drawHudText(ctx, G.errands.carrying
+      ? `✦ Errand: return the ${errand.item}`
+      : `✦ Errand: find the ${errand.item} (teal marker)`,
+    28, 144, 15.5, '#c8fff4', 'left', 800);
+  }
 
   // Storm countdown, top centre — urgency you can feel.
   const urgent = G.stormLeft < 120;
@@ -52,9 +62,9 @@ export function drawTaskPanelHud(G, ctx) {
   ctx.beginPath(); ctx.roundRect(640 - 98, 54, 196 * frac, 10, 5); ctx.fill();
 
   // Clock, tide, weather, district — one slim bottom-left strip.
-  drawHudPanel(ctx, 14, 668, 540, 40);
+  drawHudPanel(ctx, 14, 668, 560, 40);
   const district = districtAtPoint(G.player.x, G.player.y).name;
   drawHudText(ctx,
-    `📍 ${district} · 🕐 ${clockLabel(G.dayT)} ${phaseName(G.dayT)} · ${G.weather.name} · 🌊 ${tideLabel(G.tide)}`,
-    28, 689, 15.5, '#ffffff', 'left', 800);
+    `📍 ${district} · ${clockLabel(G.dayT)} ${phaseName(G.dayT)} · 🌊 ${tideLabel(G.tide)} · ♜ ${wardenRank(G)}`,
+    28, 689, 15, '#ffffff', 'left', 800);
 }

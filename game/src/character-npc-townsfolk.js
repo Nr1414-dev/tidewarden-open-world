@@ -1,5 +1,5 @@
-// Named townsfolk with daily routines and one-line stories. They give the
-// deliveries a face and make every district feel lived in.
+// Fourteen named townsfolk with daily routines and one-line stories. They
+// give the deliveries and errands a face and make every district lived in.
 
 export const TOWNSFOLK = [
   { id: 'mara', name: 'Mara the Fisher', x: 300, y: 1290, home: [300, 1290], coat: '#c94f4f', skin: '#c98a5e', hair: '#2e2a26',
@@ -22,6 +22,14 @@ export const TOWNSFOLK = [
     line: 'The guild dome pays coin for every landmark relit.' },
   { id: 'catlady', name: 'Old Fen', x: 1980, y: 940, home: [1980, 940], coat: '#5d8a6d', skin: '#e8b48c', hair: '#d8d3c8',
     line: 'My cat Biscuit slipped out near the fountain again…' },
+  { id: 'sella', name: 'Sella the Netmender', x: 700, y: 1320, home: [700, 1320], coat: '#2e8b8b', skin: '#a8703f', hair: '#2e2a26',
+    line: 'Mended nets, mended sails — the harbor holds together by thread.' },
+  { id: 'juno', name: 'Juno the Kite Seller', x: 1560, y: 760, home: [1560, 760], coat: '#d94f8e', skin: '#f2c49b', hair: '#5d3423',
+    line: 'Kites fly best right before a storm. Business is booming!' },
+  { id: 'tomas', name: 'Tomas the Tram Conductor', x: 840, y: 1180, home: [840, 1180], coat: '#177e7a', skin: '#c98a5e', hair: '#26303c',
+    line: 'The tide tram runs Harbor Road all day. Hop on with E, courier!' },
+  { id: 'aiko', name: 'Aiko the Tide Reader', x: 1560, y: 380, home: [1560, 380], coat: '#8e4a6b', skin: '#f2c49b', hair: '#26303c',
+    line: 'I read the tide like a letter. This one says: hurry, Wren.' },
 ];
 
 export function updateTownsfolkRoutines(G, dt) {

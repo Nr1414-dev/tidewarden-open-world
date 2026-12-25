@@ -12,7 +12,10 @@ import { createCourierPlayer, drawCourierCharacter } from './character-player.js
 import { TOWNSFOLK, updateTownsfolkRoutines, drawTownsfolkPerson } from './character-npc-townsfolk.js';
 import { createCourierBicycle, drawCourierBicycle } from './vehicle-bicycle-and-cart.js';
 import { createHarborBoat, drawHarborBoat } from './vehicle-boat-and-tide.js';
+import { createTideTram, updateTideTram, tramBoardable, drawTideTram } from './vehicle-tide-tram.js';
 import { currentDeliveryQuest, questTargetPoint, completeDeliveryAtNpc } from './quest-delivery-tasks.js';
+import { createErrandState, talkErrandAtNpc, updateErrandPickup, drawErrandMarker, errandForNpc } from './quest-side-errands.js';
+import { computeEnding } from './progression-ranks-and-endings.js';
 import { drawRouteGuidance } from './quest-route-guidance.js';
 import { drawMinimapWithRoute } from './map-minimap.js';
 import { drawFullscreenAtlas } from './map-fullscreen-atlas.js';
@@ -47,6 +50,8 @@ function createGameState() {
     player: createCourierPlayer(),
     bike: createCourierBicycle(),
     boat: createHarborBoat(),
+    tram: createTideTram(),
+    errands: createErrandState(),
     cam: createFollowCamera(),
     input: createInputState(),
     audio: createProceduralAudio(),
@@ -103,6 +108,14 @@ function nearestNpc(maxDist = 86) {
 
 function interactWithWorld() {
   const p = G.player;
+  if (p.mode === 'tram') {
+    p.mode = 'foot';
+    p.y = G.tram.y + 74; // step down to the Harbor Road pavement
+    p.vx = 0; p.vy = 0;
+    G.toast = 'Hopped off the tide tram.';
+    G.toastUntil = G.time + 2;
+    return;
+  }
   if (p.mode === 'bike') {
     p.mode = 'foot';
     G.bike.x = p.x; G.bike.y = p.y;
@@ -140,10 +153,28 @@ function interactWithWorld() {
       saveGameProgress(G);
       if (!currentDeliveryQuest(G) && G.lit.size >= 12) endRun(true);
     } else {
-      G.dialog = { name: npc.name, line: npc.line };
-      G.dialogUntil = G.time + 4.5;
-      G.audio.chime();
+      // No parcel for them: they may have a side errand instead.
+      const errand = talkErrandAtNpc(G, npc);
+      if (errand) {
+        G.dialog = { name: errand.name, line: errand.line };
+        G.dialogUntil = G.time + 5;
+        if (errand.toast) { G.toast = errand.toast; G.toastUntil = G.time + 4; }
+        G.audio.chime();
+        saveGameProgress(G);
+      } else {
+        G.dialog = { name: npc.name, line: npc.line };
+        G.dialogUntil = G.time + 4.5;
+        G.audio.chime();
+      }
     }
+    return;
+  }
+  if (tramBoardable(G)) {
+    p.mode = 'tram';
+    p.x = G.tram.x; p.y = G.tram.y - 6;
+    G.toast = '🚋 Riding the tide tram! E hops off anywhere on Harbor Road.';
+    G.toastUntil = G.time + 3;
+    G.audio.bikeBell();
     return;
   }
   if (dist(p.x, p.y, G.bike.x, G.bike.y) < 84) {
@@ -163,14 +194,19 @@ function interactWithWorld() {
 }
 
 function endRun(won) {
-  G.won = won;
+  G.ending = computeEnding(G); // one of four endings, by city readiness
+  G.won = G.ending.won;
   G.screen = 'end';
-  if (won) G.audio.chime(); else G.audio.thunder();
+  if (G.won) G.audio.chime(); else G.audio.thunder();
   clearGameProgress();
 }
 
 function updatePlayerMovement(dt) {
   const p = G.player;
+  if (p.mode === 'tram') { // the tram carries her; legs rest, stamina refills
+    p.stamina = clamp(p.stamina + dt * 15, 0, 100);
+    return;
+  }
   const move = readMoveVector(G.input);
   const sprinting = (G.input.keys.has('shift')) && p.mode === 'foot' && p.stamina > 2;
   let speed = 215;
@@ -216,16 +252,18 @@ function updatePlayerMovement(dt) {
 function updateContextPrompt() {
   const p = G.player;
   if (G.screen !== 'play') { G.prompt = ''; return; }
+  if (p.mode === 'tram') { G.prompt = 'E — hop off the tide tram'; return; }
   if (p.mode === 'bike') { G.prompt = 'E — hop off bicycle'; return; }
   if (p.mode === 'boat') { G.prompt = 'E — dock at the nearest bank'; return; }
   const npc = nearestNpc();
   if (npc) {
     const q = currentDeliveryQuest(G);
-    G.prompt = q && q.npcId === npc.id
-      ? `E — deliver the ${q.parcel} to ${npc.name}`
-      : `E — talk to ${npc.name}`;
+    if (q && q.npcId === npc.id) G.prompt = `E — deliver the ${q.parcel} to ${npc.name}`;
+    else if (errandForNpc(G, npc.id)) G.prompt = `E — errand: talk to ${npc.name}`;
+    else G.prompt = `E — talk to ${npc.name}`;
     return;
   }
+  if (tramBoardable(G)) { G.prompt = 'E — ride the tide tram'; return; }
   if (dist(p.x, p.y, G.bike.x, G.bike.y) < 84) { G.prompt = 'E — ride the courier bicycle'; return; }
   if (dist(p.x, p.y, G.boat.x, G.boat.y) < 120) { G.prompt = 'E — sail Rook’s boat'; return; }
   G.prompt = '';
@@ -255,6 +293,7 @@ function updateGame(dt) {
     G.cam.y = 1000 + Math.cos(G.time * 0.04) * 260;
     G.cam.zoom = 0.72;
     updateTownsfolkRoutines(G, dt);
+    updateTideTram(G, dt);
     if (wasPressed(G.input, 'enter') || G.startRequested) {
       G.screen = 'play';
       G.startRequested = false;
@@ -293,14 +332,16 @@ function updateGame(dt) {
 
   if (wasPressed(G.input, 'e')) interactWithWorld();
   if (wasPressed(G.input, ' ')) {
-    if (G.player.mode === 'bike') G.audio.bikeBell();
+    if (G.player.mode === 'bike' || G.player.mode === 'tram') G.audio.bikeBell();
     else if (G.player.mode === 'boat') G.audio.horn();
   }
   if (wasPressed(G.input, 'r') && G.input.keys.has('shift')) restartRun();
 
   updatePlayerMovement(dt);
+  updateTideTram(G, dt);
   updateTownsfolkRoutines(G, dt);
   updateDiscoveryPickups(G);
+  updateErrandPickup(G);
   G.questTarget = questTargetPoint(G);
   updateCameraFollowAndZoom(G, dt);
   updateContextPrompt();
@@ -333,6 +374,7 @@ function renderWorld() {
   for (const npc of G.npcs) actors.push({ y: npc.y, draw: () => drawTownsfolkPerson(G, ctx, project, npc) });
   actors.push({ y: G.bike.y, draw: () => drawCourierBicycle(G, ctx, project) });
   actors.push({ y: G.boat.y, draw: () => drawHarborBoat(G, ctx, project) });
+  actors.push({ y: G.tram.y, draw: () => drawTideTram(G, ctx, project) });
   actors.push({ y: G.player.y + 1, draw: () => drawCourierCharacter(G, ctx, project) });
   actors.sort((a, b) => a.y - b.y);
   for (const d of actors) d.draw();
@@ -349,6 +391,7 @@ function renderFrame() {
     return;
   }
   drawRouteGuidance(G, ctx, project);
+  drawErrandMarker(G, ctx, project);
   drawTaskPanelHud(G, ctx);
   drawMinimapWithRoute(G, ctx);
   drawInventoryAndCoinsHud(G, ctx);

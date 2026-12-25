@@ -1,23 +1,25 @@
-// Inventory HUD: coins, tide keys, parcel, stamina and travel mode —
-// plus the context prompt that teaches E / Space / M in context.
+// Inventory HUD: coins, tide keys, parcel, errands, stamina and travel
+// mode — plus the context prompt that teaches E / Space / M in context.
+// Panel sits fully inside the frame; labels are short enough to never clip.
 
 import { drawHudPanel, drawHudText, clamp } from './config-world-constants.js';
 
 export function drawInventoryAndCoinsHud(G, ctx) {
-  drawHudPanel(ctx, 1044, 214, 222, 128);
-  drawHudText(ctx, `🪙 Coins ${G.coins} · 🗝 Keys ${G.keys}`, 1060, 236, 17.5, '#ffe9a8', 'left', 800);
-  drawHudText(ctx, `📦 Parcel: ${G.parcel}`, 1060, 262, 15.5, '#bcd6ea');
+  drawHudPanel(ctx, 1032, 214, 234, 134);
+  drawHudText(ctx, `🪙 Coins ${G.coins} · 🗝 Keys ${G.keys}`, 1048, 236, 17, '#ffe9a8', 'left', 800);
+  drawHudText(ctx, `📦 Parcel: ${G.parcel}`, 1048, 260, 15.5, '#bcd6ea');
+  drawHudText(ctx, `✦ Errands ${G.errands.done.size}/8 · ★ Lit ${G.lit.size}/12`, 1048, 282, 15, '#c8fff4');
   // Stamina bar.
   ctx.fillStyle = 'rgba(255,255,255,0.22)';
-  ctx.beginPath(); ctx.roundRect(1060, 276, 190, 10, 5); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(1048, 294, 202, 10, 5); ctx.fill();
   ctx.fillStyle = G.player.stamina > 30 ? '#7ae08a' : '#ff6b5c';
-  ctx.beginPath(); ctx.roundRect(1060, 276, 190 * clamp(G.player.stamina / 100, 0, 1), 10, 5); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(1048, 294, 202 * clamp(G.player.stamina / 100, 0, 1), 10, 5); ctx.fill();
 
-  const modeLabel = G.player.mode === 'bike' ? '🚲 Riding bicycle — Space: bell · E: hop off'
-    : G.player.mode === 'boat' ? '⛵ Sailing — Space: horn · E: dock at a bank'
-    : '🚶 On foot — Shift: sprint · E: talk / ride / sail';
-  drawHudText(ctx, modeLabel.split(' — ')[0], 1155, 304, 16.5, '#ffffff', 'center', 800);
-  drawHudText(ctx, modeLabel.split(' — ')[1] || '', 1155, 326, 13.5, '#bcd6ea', 'center');
+  const modeLabel = G.player.mode === 'bike' ? '🚲 Bicycle — E: hop off'
+    : G.player.mode === 'boat' ? '⛵ Boat — E: dock'
+    : G.player.mode === 'tram' ? '🚋 Tide tram — E: hop off'
+    : '🚶 On foot — E: talk / ride';
+  drawHudText(ctx, modeLabel, 1149, 324, 16, '#ffffff', 'center', 800);
 
   if (G.prompt) {
     ctx.font = '800 20px Verdana, sans-serif';

@@ -1,19 +1,20 @@
 // The fullscreen atlas (M): five named districts, twelve landmark icons,
-// roads, bridges, canal, the golden quest route and a legend. The map is
-// drawn from the same data as the world, so it never lies.
+// fourteen townsfolk, roads, bridges, canal, tram, the golden quest route,
+// the teal errand marker and a legend. Drawn from world data, so it never lies.
 
 import { WORLD_W, WORLD_H, drawHudPanel, drawHudText } from './config-world-constants.js';
 import { DISTRICTS } from './world-map-districts.js';
 import { ROADS, CANAL, SEA_Y, BRIDGES } from './world-roads-and-route.js';
 import { LANDMARKS } from './world-landmarks.js';
 import { CAUSEWAY, causewayOpen } from './tide-cycle.js';
+import { errandTargetPoint } from './quest-side-errands.js';
 
 export function drawFullscreenAtlas(G, ctx) {
   ctx.fillStyle = 'rgba(8,18,34,0.78)';
   ctx.fillRect(0, 0, 1280, 720);
   const mx = 120, my = 64, mw = 1040, mh = 560;
   drawHudPanel(ctx, mx - 18, my - 46, mw + 36, mh + 96, 'rgba(14,30,52,0.96)');
-  drawHudText(ctx, 'TIDEWARDEN ATLAS — 5 Districts · 12 Landmarks · 9 Deliveries · 1 Storm',
+  drawHudText(ctx, 'TIDEWARDEN ATLAS — 5 Districts · 12 Landmarks · 17 Quests · 14 NPCs',
     640, my - 24, 25, '#ffe9a8', 'center', 900);
 
   const sx = (wx) => mx + (wx / WORLD_W) * mw;
@@ -82,10 +83,27 @@ export function drawFullscreenAtlas(G, ctx) {
   }
 
   // Townsfolk dots and vehicles.
+  for (const npc of G.npcs) {
+    ctx.fillStyle = npc.coat;
+    ctx.beginPath(); ctx.arc(sx(npc.x), sy(npc.y), 6, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.8; ctx.stroke();
+  }
+  const errandTarget = errandTargetPoint(G);
+  if (errandTarget) {
+    ctx.fillStyle = '#2ee6c8';
+    ctx.beginPath();
+    ctx.moveTo(sx(errandTarget.x), sy(errandTarget.y) - 13);
+    ctx.lineTo(sx(errandTarget.x) + 10, sy(errandTarget.y));
+    ctx.lineTo(sx(errandTarget.x), sy(errandTarget.y) + 13);
+    ctx.lineTo(sx(errandTarget.x) - 10, sy(errandTarget.y));
+    ctx.closePath(); ctx.fill();
+    drawHudText(ctx, `? ${errandTarget.label}`, sx(errandTarget.x), sy(errandTarget.y) - 24, 15, '#c8fff4', 'center', 800);
+  }
   ctx.font = '17px Verdana, sans-serif';
   ctx.textAlign = 'center';
   if (G.player.mode !== 'bike') ctx.fillText('🚲', sx(G.bike.x), sy(G.bike.y));
   if (G.player.mode !== 'boat') ctx.fillText('⛵', sx(G.boat.x), sy(G.boat.y));
+  ctx.fillText('🚋', sx(G.tram.x), sy(G.tram.y));
   const pulse = 10 + Math.sin(G.time * 5) * 2.4;
   ctx.fillStyle = '#ff5c7a';
   ctx.beginPath(); ctx.arc(sx(G.player.x), sy(G.player.y), pulse, 0, Math.PI * 2); ctx.fill();
@@ -100,11 +118,12 @@ export function drawFullscreenAtlas(G, ctx) {
   // Legend row.
   const ly = my + mh + 30;
   const items = [
-    ['★', '#ffd23c', 'landmark lit'], ['☆', '#ffffff', 'landmark dark'],
-    ['━', '#ffd23c', 'quest route'], ['🚲', '#fff', 'bicycle'], ['⛵', '#fff', 'boat'],
-    ['●', '#ff5c7a', 'you'], ['━', '#a37f56', 'bridge'], ['━', '#3d94c4', 'canal / sea'],
+    ['★', '#ffd23c', 'lit'], ['☆', '#ffffff', 'dark'],
+    ['━', '#ffd23c', 'route'], ['◆', '#2ee6c8', 'errand'], ['●', '#e0a83c', 'townsfolk'],
+    ['🚲', '#fff', 'bike'], ['⛵', '#fff', 'boat'], ['🚋', '#fff', 'tram'],
+    ['●', '#ff5c7a', 'you'], ['━', '#a37f56', 'bridge'],
   ];
-  let lx = 150;
+  let lx = 120;
   ctx.textBaseline = 'middle';
   for (const [glyph, color, label] of items) {
     ctx.fillStyle = color;
