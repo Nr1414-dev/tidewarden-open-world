@@ -88,7 +88,7 @@ export function drawCourierBicycle(G, ctx, project) {
   } else {
     ctx.font = `700 ${Math.max(12, 14 * z)}px Verdana, sans-serif`;
     ctx.textAlign = 'center';
-    const label = '🚲 Courier bicycle — E to ride';
+    const label = '🚲 E to ride';
     const tw = ctx.measureText(label).width;
     ctx.fillStyle = 'rgba(10,24,42,0.72)';
     ctx.beginPath(); ctx.roundRect(x - tw / 2 - 8, y - 104 * z, tw + 16, 24, 8); ctx.fill();

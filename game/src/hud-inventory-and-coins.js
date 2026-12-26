@@ -8,7 +8,7 @@ export function drawInventoryAndCoinsHud(G, ctx) {
   drawHudPanel(ctx, 1032, 214, 234, 134);
   drawHudText(ctx, `🪙 Coins ${G.coins} · 🗝 Keys ${G.keys}`, 1048, 236, 17, '#ffe9a8', 'left', 800);
   drawHudText(ctx, `📦 Parcel: ${G.parcel}`, 1048, 260, 15.5, '#bcd6ea');
-  drawHudText(ctx, `✦ Errands ${G.errands.done.size}/8 · ★ Lit ${G.lit.size}/12`, 1048, 282, 15, '#c8fff4');
+  drawHudText(ctx, `✦ ${G.errands.done.size}/8 errands · ★ ${G.lit.size}/12 · 🆘 ${G.rescues.done.size}/3`, 1048, 282, 14, '#c8fff4');
   // Stamina bar.
   ctx.fillStyle = 'rgba(255,255,255,0.22)';
   ctx.beginPath(); ctx.roundRect(1048, 294, 202, 10, 5); ctx.fill();

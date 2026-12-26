@@ -102,7 +102,7 @@ export function drawTideTram(G, ctx, project) {
 
   ctx.font = `900 ${Math.max(13, 16 * z)}px Verdana, sans-serif`;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const label = '🚋 TIDE TRAM — E to ride';
+  const label = '🚋 TIDE TRAM';
   const tw = ctx.measureText(label).width;
   ctx.fillStyle = 'rgba(10,24,42,0.78)';
   ctx.beginPath(); ctx.roundRect(x - tw / 2 - 9, y - 162 * z, tw + 18, 26, 9); ctx.fill();

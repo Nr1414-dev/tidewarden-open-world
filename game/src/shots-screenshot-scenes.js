@@ -13,6 +13,7 @@ export function applyScreenshotScene(G, shot) {
     G.lit = new Set(['lighthouse', 'windmill', 'observatory']);
     G.errands.done = new Set(['grain-sack', 'bell-ribbon']);
     G.errands.activeId = 'net-float'; G.errands.carrying = false;
+    G.rescues.done = new Set(['windmill-kid']);
     G.player.x = 620; G.player.y = 1078; G.player.mode = 'foot'; G.player.facing = 1;
     G.bike.x = 706; G.bike.y = 1088;
     G.boat.x = 1140; G.boat.y = 1210;
@@ -26,6 +27,7 @@ export function applyScreenshotScene(G, shot) {
     G.lit = new Set(['lighthouse', 'windmill', 'observatory', 'clocktower']);
     G.errands.done = new Set(['grain-sack', 'bell-ribbon']);
     G.errands.activeId = 'net-float'; G.errands.carrying = false;
+    G.rescues.done = new Set(['windmill-kid']);
     G.tram.x = 1500; G.tram.dir = -1;
     G.discovery.found = new Set(['view-heights']);
     G.player.x = 620; G.player.y = 1010; G.player.mode = 'bike'; G.player.facing = 1;
@@ -43,6 +45,7 @@ export function applyScreenshotScene(G, shot) {
     G.player.x = 1140; G.player.y = 880; G.player.mode = 'boat'; G.player.facing = 1;
     G.player.vx = 60; G.player.vy = -40;
     G.errands.done = new Set(['grain-sack', 'bell-ribbon', 'net-float']);
+    G.rescues.done = new Set(['windmill-kid', 'pier-fisher']);
     G.errands.activeId = 'paper-lantern'; G.errands.carrying = false;
     G.boat.x = 1140; G.boat.y = 880;
     G.bike.x = 1010; G.bike.y = 1080;
@@ -58,6 +61,7 @@ export function applyScreenshotScene(G, shot) {
     G.player.x = 1720; G.player.y = 1272; G.player.mode = 'bike'; G.player.facing = 1;
     G.player.vx = 180; G.player.vy = 0; G.player.stride = 2.2;
     G.errands.done = new Set(['grain-sack', 'bell-ribbon', 'net-float', 'paper-lantern', 'runner-shoe']);
+    G.rescues.done = new Set(['windmill-kid', 'pier-fisher']);
     G.errands.activeId = 'gate-crank'; G.errands.carrying = true;
     G.bike.x = 1720; G.bike.y = 1272;
     G.boat.x = 1140; G.boat.y = 1330;

@@ -12,9 +12,9 @@ export const WARDEN_RANKS = [
   { at: 18, title: 'Tidewarden Prime' },
 ];
 
-// One point per delivery, errand and discovery: 9 + 8 + 6 = 23 to earn.
+// One point per delivery, errand, rescue and discovery: 9+8+3+6 = 26.
 export function wardenPoints(G) {
-  return G.questIndex + G.errands.done.size + G.discovery.found.size;
+  return G.questIndex + G.errands.done.size + G.rescues.done.size + G.discovery.found.size;
 }
 
 export function wardenRank(G) {
@@ -29,11 +29,11 @@ export function computeEnding(G) {
   const deliveries = G.questIndex;
   const lit = G.lit.size;
   const errands = G.errands.done.size;
-  if (deliveries >= 9 && lit >= 12 && errands >= 6) {
+  if (deliveries >= 9 && lit >= 12 && (errands >= 6 || G.rescues.done.size >= 2)) {
     return {
       id: 'perfect-dawn', won: true,
       title: '★ ENDING 1/4 — THE PERFECT DAWN ★',
-      line: 'Every parcel home, every landmark burning, every neighbour helped. The storm breaks on a city that stands as one.',
+      line: 'Every parcel home, every landmark burning, neighbours helped and rescued. The storm breaks on a city that stands as one.',
     };
   }
   if (deliveries >= 9 && lit >= 12) {

@@ -1,6 +1,6 @@
 // Side errands: 8 named townsfolk lose something somewhere in the city.
 // Talk to them (E), follow the teal marker to the lost item, carry it back.
-// Errands are optional depth beside the 9 deliveries — 17 quests in all —
+// Errands are optional depth beside the 9 deliveries — 20 quests in all with rescues —
 // and every one finished raises Wren's warden rank and ending.
 
 import { dist } from './config-world-constants.js';

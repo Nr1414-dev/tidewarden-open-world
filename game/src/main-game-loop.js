@@ -7,7 +7,7 @@ import { drawRoadsAndBridges, isOnRoad } from './world-roads-and-route.js';
 import { drawStreetLifeProps } from './world-street-life-props.js';
 import { drawTerrainAndWater, isWaterAt } from './world-terrain-and-water.js';
 import { generateCityBuildings, drawOneBuilding } from './world-buildings.js';
-import { LANDMARKS, drawLandmarkWithBeam } from './world-landmarks.js';
+import { LANDMARKS, drawLandmarkWithBeam, drawLandmarkLabels } from './world-landmarks.js';
 import { createCourierPlayer, drawCourierCharacter } from './character-player.js';
 import { TOWNSFOLK, updateTownsfolkRoutines, drawTownsfolkPerson } from './character-npc-townsfolk.js';
 import { createCourierBicycle, drawCourierBicycle } from './vehicle-bicycle-and-cart.js';
@@ -34,6 +34,7 @@ import { createAmbientLife, updateAmbientLife, drawAmbientLife } from './particl
 import { drawTitleAndHowToPlay } from './title-and-how-to-play.js';
 import { drawVictoryStormEnding, drawPauseJournal } from './victory-storm-ending.js';
 import { applyScreenshotScene } from './shots-screenshot-scenes.js';
+import { createRescueState, RESCUE_SPOTS, nearestRescue, tryRescueAtSpot, drawRescueMarkers } from './storm-rescue-events.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -52,6 +53,8 @@ function createGameState() {
     boat: createHarborBoat(),
     tram: createTideTram(),
     errands: createErrandState(),
+    rescues: createRescueState(),
+    rescueSpots: RESCUE_SPOTS,
     cam: createFollowCamera(),
     input: createInputState(),
     audio: createProceduralAudio(),
@@ -139,6 +142,7 @@ function interactWithWorld() {
     G.toastUntil = G.time + 2.6;
     return;
   }
+  if (tryRescueAtSpot(G)) { saveGameProgress(G); return; }
   const npc = nearestNpc();
   if (npc) {
     const done = completeDeliveryAtNpc(G, npc);
@@ -255,6 +259,8 @@ function updateContextPrompt() {
   if (p.mode === 'tram') { G.prompt = 'E — hop off the tide tram'; return; }
   if (p.mode === 'bike') { G.prompt = 'E — hop off bicycle'; return; }
   if (p.mode === 'boat') { G.prompt = 'E — dock at the nearest bank'; return; }
+  const rescue = nearestRescue(G);
+  if (rescue) { G.prompt = `E — rescue ${rescue.name} (storm rescue ${G.rescues.done.size + 1}/3)`; return; }
   const npc = nearestNpc();
   if (npc) {
     const q = currentDeliveryQuest(G);
@@ -392,6 +398,8 @@ function renderFrame() {
   }
   drawRouteGuidance(G, ctx, project);
   drawErrandMarker(G, ctx, project);
+  drawLandmarkLabels(G, ctx, project);
+  drawRescueMarkers(G, ctx, project);
   drawTaskPanelHud(G, ctx);
   drawMinimapWithRoute(G, ctx);
   drawInventoryAndCoinsHud(G, ctx);

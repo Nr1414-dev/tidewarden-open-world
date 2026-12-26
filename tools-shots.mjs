@@ -199,6 +199,16 @@ async function main() {
   await key('e', 'KeyE', 69);
   check('hop off tide tram', await evaluate(`window.__tidewarden.player.mode === 'foot'`));
 
+  // Storm rescue: Old Tam stranded on the pier, E pulls him to safety.
+  await evaluate(`(() => { const G = window.__tidewarden;
+    G.player.mode = 'foot'; G.player.x = 900; G.player.y = 1330; G.player.vx = 0; G.player.vy = 0; })()`);
+  await sleep(200);
+  await key('e', 'KeyE', 69);
+  check('storm rescue completes + pays', await evaluate(
+    `window.__tidewarden.rescues.done.has('pier-fisher')`));
+  check('20 quests state: 3 rescue spots', await evaluate(
+    `window.__tidewarden.rescueSpots.length === 3`));
+
   collect();
   const external = requests.filter((u) => !u.startsWith(BASE) && !u.startsWith('data:'));
   check('zero external network requests', external.length === 0);

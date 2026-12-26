@@ -14,7 +14,7 @@ export function drawFullscreenAtlas(G, ctx) {
   ctx.fillRect(0, 0, 1280, 720);
   const mx = 120, my = 64, mw = 1040, mh = 560;
   drawHudPanel(ctx, mx - 18, my - 46, mw + 36, mh + 96, 'rgba(14,30,52,0.96)');
-  drawHudText(ctx, 'TIDEWARDEN ATLAS — 5 Districts · 12 Landmarks · 17 Quests · 14 NPCs',
+  drawHudText(ctx, 'TIDEWARDEN ATLAS — 5 Districts · 12 Landmarks · 20 Quests · 14 NPCs',
     640, my - 24, 25, '#ffe9a8', 'center', 900);
 
   const sx = (wx) => mx + (wx / WORLD_W) * mw;
@@ -82,6 +82,13 @@ export function drawFullscreenAtlas(G, ctx) {
     drawHudText(ctx, lm.name, sx(lm.x), sy(lm.y) + 26, 14.5, '#ffffff', 'center');
   }
 
+  // Storm-rescue SOS markers still waiting.
+  for (const spot of G.rescueSpots || []) {
+    if (G.rescues.done.has(spot.id)) continue;
+    drawHudText(ctx, '🆘', sx(spot.x), sy(spot.y), 20, '#ff8a70', 'center', 900);
+    drawHudText(ctx, `SOS ${spot.name}`, sx(spot.x), sy(spot.y) + 22, 14, '#ffb3a8', 'center', 800);
+  }
+
   // Townsfolk dots and vehicles.
   for (const npc of G.npcs) {
     ctx.fillStyle = npc.coat;
@@ -120,7 +127,7 @@ export function drawFullscreenAtlas(G, ctx) {
   const items = [
     ['★', '#ffd23c', 'lit'], ['☆', '#ffffff', 'dark'],
     ['━', '#ffd23c', 'route'], ['◆', '#2ee6c8', 'errand'], ['●', '#e0a83c', 'townsfolk'],
-    ['🚲', '#fff', 'bike'], ['⛵', '#fff', 'boat'], ['🚋', '#fff', 'tram'],
+    ['🚲', '#fff', 'bike'], ['⛵', '#fff', 'boat'], ['🚋', '#fff', 'tram'], ['🆘', '#ff8a70', 'rescue'],
     ['●', '#ff5c7a', 'you'], ['━', '#a37f56', 'bridge'],
   ];
   let lx = 120;

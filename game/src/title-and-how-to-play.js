@@ -8,15 +8,15 @@ export function drawTitleAndHowToPlay(G, ctx) {
   ctx.fillRect(0, 0, 1280, 720);
   drawHudPanel(ctx, 240, 86, 800, 548, 'rgba(10,26,46,0.92)');
   drawHudText(ctx, '🌊 TIDEWARDEN', 640, 152, 64, '#ffe9a8', 'center', 900);
-  drawHudText(ctx, '5 Districts · 12 Landmarks · 17 Quests · 14 NPCs · 4 Endings', 640, 202, 26, '#aef0ff', 'center', 800);
+  drawHudText(ctx, '5 Districts · 12 Landmarks · 20 Quests · 14 NPCs · 4 Endings', 640, 202, 26, '#aef0ff', 'center', 800);
   drawHudText(ctx, 'You are Wren, courier of the sinking harbor city. Deliver 9 parcels,', 640, 250, 20, '#ffffff', 'center');
-  drawHudText(ctx, 'run 8 errands for 14 townsfolk, relight 12 landmarks, and cross by', 640, 280, 20, '#ffffff', 'center');
-  drawHudText(ctx, 'foot, bicycle, boat and tide tram before the storm — 4 endings await!', 640, 310, 20, '#ffffff', 'center');
+  drawHudText(ctx, 'run 8 errands, rescue 3 stranded neighbours (SOS), relight 12', 640, 280, 20, '#ffffff', 'center');
+  drawHudText(ctx, 'landmarks, cross by foot, bicycle, boat and tram — 4 endings await!', 640, 310, 20, '#ffffff', 'center');
 
   const rows = [
     ['WASD / Arrows', 'move — on foot, bicycle or boat'],
     ['Shift', 'sprint (stamina)'],
-    ['E', 'talk · errand · deliver · ride bike/tram · sail · dock'],
+    ['E', 'talk · errand · deliver · rescue SOS · ride · sail · dock'],
     ['M', 'fullscreen atlas map (click it for a waypoint)'],
     ['Mouse wheel / click', 'camera zoom / set route waypoint'],
     ['Space', 'bicycle bell · boat horn'],

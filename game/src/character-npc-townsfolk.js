@@ -83,8 +83,11 @@ export function drawTownsfolkPerson(G, ctx, project, npc) {
   ctx.fillStyle = '#26303c';
   ctx.beginPath(); ctx.arc(x + 5 * z * npc.facing, y - 84 * z - bob, 2 * z, 0, Math.PI * 2); ctx.fill();
 
-  // Quest givers wear a bouncing marker; everyone keeps their name.
+  // Quest givers wear a bouncing marker. Name plates only for the target
+  // and neighbours near Wren — far labels used to bury the whole street.
   const isTarget = G.questTarget && G.questTarget.npcId === npc.id;
+  const nearPlayer = Math.hypot(G.player.x - npc.x, G.player.y - npc.y) < 320;
+  if (!isTarget && !nearPlayer) return;
   ctx.font = `700 ${Math.max(12, 14.5 * z)}px Verdana, sans-serif`;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const tw = ctx.measureText(npc.name).width;

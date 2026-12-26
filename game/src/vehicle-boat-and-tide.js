@@ -85,7 +85,7 @@ export function drawHarborBoat(G, ctx, project) {
   } else {
     ctx.font = `700 ${Math.max(12, 14 * z)}px Verdana, sans-serif`;
     ctx.textAlign = 'center';
-    const label = '⛵ Rook’s boat — E to sail the canal';
+    const label = '⛵ E to sail';
     const tw = ctx.measureText(label).width;
     ctx.fillStyle = 'rgba(10,24,42,0.72)';
     ctx.beginPath(); ctx.roundRect(x - tw / 2 - 8, y - 152 * z, tw + 16, 24, 8); ctx.fill();

@@ -1,5 +1,5 @@
 // TIDEWARDEN world constants: one dense, crossable harbor city.
-// 5 districts, 12 landmarks, 17 quests, 14 NPCs, 4 endings, 1 storm.
+// 5 districts, 12 landmarks, 20 quests, 14 NPCs, 4 endings, 1 storm.
 
 export const VIEW_W = 1280;
 export const VIEW_H = 720;

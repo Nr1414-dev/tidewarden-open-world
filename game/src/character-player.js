@@ -77,7 +77,7 @@ export function drawCourierCharacter(G, ctx, project) {
   // Name plate so the hero is unmistakable in every frame.
   ctx.font = `700 ${Math.max(13, 16 * z)}px Verdana, sans-serif`;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const label = '▼ WREN — TIDEWARDEN COURIER';
+  const label = '▼ WREN';
   const tw = ctx.measureText(label).width;
   ctx.fillStyle = 'rgba(10,24,42,0.78)';
   ctx.beginPath(); ctx.roundRect(x - tw / 2 - 9, y - 142 * z - bob, tw + 18, 26, 9); ctx.fill();

@@ -247,13 +247,28 @@ export function drawLandmarkWithBeam(G, ctx, project, lm) {
     }
   }
 
-  // Name plate under every landmark — the horizon is labelled like a map.
-  ctx.font = `700 ${Math.max(13, 17 * z)}px Verdana, sans-serif`;
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const label = `${lit ? '★ ' : ''}${lm.name}`;
-  const tw = ctx.measureText(label).width;
-  ctx.fillStyle = 'rgba(10,24,42,0.72)';
-  ctx.beginPath(); ctx.roundRect(x - tw / 2 - 9, y + 14 * z, tw + 18, 26, 9); ctx.fill();
-  ctx.fillStyle = lit ? '#ffe9a8' : '#eaf3fa';
-  ctx.fillText(label, x, y + 14 * z + 14);
+}
+
+// Name plates in a top pass, only for lit landmarks and ones near Wren —
+// far plates used to leak from behind the HUD and bury the street.
+export function drawLandmarkLabels(G, ctx, project) {
+  const z = G.cam.zoom;
+  for (const lm of LANDMARKS) {
+    const lit = G.lit.has(lm.id);
+    const near = Math.hypot(G.player.x - lm.x, G.player.y - lm.y) < 480;
+    if (!lit && !near) continue;
+    const [x, y] = project(G, lm.x, lm.y);
+    if (x < -160 || x > 1440 || y < -60 || y > 780) continue;
+    if (x < 480 && y < 185) continue; // under the task panel
+    if (x > 1010 && y < 365) continue; // under minimap / inventory
+    if (x < 600 && y > 655) continue; // under the bottom strip
+    ctx.font = `700 ${Math.max(13, 17 * z)}px Verdana, sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const label = `${lit ? '★ ' : ''}${lm.name}`;
+    const tw = ctx.measureText(label).width;
+    ctx.fillStyle = 'rgba(10,24,42,0.72)';
+    ctx.beginPath(); ctx.roundRect(x - tw / 2 - 9, y + 14 * z, tw + 18, 26, 9); ctx.fill();
+    ctx.fillStyle = lit ? '#ffe9a8' : '#eaf3fa';
+    ctx.fillText(label, x, y + 14 * z + 14);
+  }
 }

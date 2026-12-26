@@ -18,7 +18,7 @@ export function formatStormClock(seconds) {
 export function drawTaskPanelHud(G, ctx) {
   const q = currentDeliveryQuest(G);
   drawHudPanel(ctx, 14, 14, 452, 104);
-  drawHudText(ctx, '📦 TIDEWARDEN — 17 Quests · 14 NPCs · 4 Endings',
+  drawHudText(ctx, '📦 TIDEWARDEN — 20 Quests · 14 NPCs · 4 Endings',
     28, 34, 16.5, '#ffe9a8', 'left', 900);
   if (q) {
     const target = G.questTarget;
@@ -39,7 +39,7 @@ export function drawTaskPanelHud(G, ctx) {
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(String(i + 1), 38 + i * 23, 104.5);
   }
-  drawHudText(ctx, `★ ${G.lit.size}/12 · ✦ errands ${G.errands.done.size}/8`, 252, 104, 15, '#ffe9a8');
+  drawHudText(ctx, `★ ${G.lit.size}/12 · ✦ ${G.errands.done.size}/8 · 🆘 ${G.rescues.done.size}/3`, 252, 104, 15, '#ffe9a8');
   const errand = activeErrand(G);
   if (errand) {
     drawHudPanel(ctx, 14, 126, 452, 34, 'rgba(6,60,52,0.88)');
